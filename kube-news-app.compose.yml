@@ -1,0 +1,18 @@
+services:
+  kubenews_app:
+    container_name: kubenews_app
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    ports:
+      - 8080:8080
+    environment:
+      DB_DATABASE: ${DB_DATABASE:-kubedevnews}
+      DB_USERNAME: ${DB_USERNAME:-kubedevnews}
+      DB_PASSWORD: ${DB_PASSWORD:-Pg#123}
+      DB_HOST: ${DB_HOST:-localhost}
+      DB_PORT: ${DB_PORT:-5432}
+    depends_on:
+      - kubenews_db
+    networks:
+      - kubedev-db-app
